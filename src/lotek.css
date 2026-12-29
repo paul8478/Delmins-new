@@ -2,7 +2,7 @@
 @font-face { font-family: LI; src: url("./assets/fonts/Inter-ExtraBold.woff"); font-weight: 800; }
 
 /* dark green background, yellow circle, cream text */
-.lotek { --l: calc((100vw - 2 * var(--side) - 19 * var(--u)) / 407); --bg: #113327; --sun: #fac945; --cream: #faf5ed; --r: #db432f; --k: #2b2527; position: relative; height: calc(180 * var(--l)); margin: 0 calc(var(--side) + 9.5 * var(--u)); border-radius: calc(4 * var(--u)); overflow: hidden; color: var(--cream); background: var(--bg); }
+.lotek { --l: calc((100vw - 2 * var(--side) - 19 * var(--u)) / 407); --bg: #113327; --sun: #fac945; --cream: #faf5ed; --r: #db432f; --k: #2b2527; position: relative; height: calc(180 * var(--l)); margin: calc(5 * var(--u)) calc(var(--side) + 9.5 * var(--u)) 0; border-radius: calc(4 * var(--u)); overflow: hidden; color: var(--cream); background: var(--bg); }
 .lotek .l { position: absolute; left: calc(var(--x) * var(--l)); top: calc(var(--y) * var(--l)); width: calc(var(--w) * var(--l)); height: calc(var(--h) * var(--l)); }
 .lotek button:not(.pill) { color: inherit; }
 .lotek button:focus-visible { outline: 2px solid var(--sun); outline-offset: 2px; }

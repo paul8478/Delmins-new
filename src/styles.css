@@ -39,7 +39,7 @@ p.abs, h4.abs { width: auto; height: auto; white-space: nowrap; }
 .card { color: var(--ink); background: var(--cream); border-radius: calc(3.500 * var(--u)); overflow: hidden; transition: transform .25s, box-shadow .25s; }
 .card:hover { transform: translateY(calc(-2 * var(--u))); box-shadow: 0 10px 24px #3b1d1c26; }
 .shot { position: relative; }
-.shot img { width: 100%; height: calc(77.200 * var(--u)); object-fit: cover; }
+.shot img { width: 100%; height: calc(77.200 * var(--u)); object-fit: cover; background: #f0e6d6; }
 .tag { position: absolute; left: calc(5 * var(--u)); top: calc(5 * var(--u)); background: var(--cream); border-radius: 99px; padding: 0 calc(3.500 * var(--u)); height: calc(8 * var(--u)); line-height: calc(8 * var(--u)); font-weight: 700; font-size: calc(3 * var(--u)); white-space: nowrap; }
 .card h3 { font-family: AN, Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .005em; font-size: calc(5.2 * var(--u)); line-height: 1.25; margin: calc(2.800 * var(--u)) calc(5.500 * var(--u)) 0; white-space: nowrap; }
 .card > p { font-size: calc(3 * var(--u)); margin: calc(.8 * var(--u)) calc(5.500 * var(--u)) 0; white-space: nowrap; }

@@ -19,10 +19,10 @@ import AppBanner from "./AppBanner.jsx";
 import Footer from "./Footer.jsx";
 import Subscribe from "./Subscribe.jsx";
 import Partners from "./Partners.jsx";
-import p0 from "./assets/p0.webp";
-import p1 from "./assets/p1.webp";
-import p2 from "./assets/p2.webp";
-import p3 from "./assets/p3.webp";
+import delminsCartons from "./assets/delmins-cartons.webp";
+import delminsPair from "./assets/delmins-pair.webp";
+import insideKit from "./assets/inside-kit.webp";
+import kitSpread from "./assets/kit-spread.webp";
 import peas from "./assets/ing-peas-base.webp";
 import peasFront from "./assets/ing-peas-front.webp";
 import peasTop from "./assets/ing-peas-top.webp";
@@ -32,10 +32,10 @@ import leaves from "./assets/ing-leaves-base.webp";
 import leavesFront from "./assets/ing-leaves-front.webp";
 
 const PRODUCTS = [
-  { img: p0, tag: "Best seller", name: "Cheddar Puffs", text: "Bold flavor, real ingredients", price: 3.99 },
-  { img: p1, tag: "New", name: "Sour Cream & Onion", text: "Fresh taste, plant protein", price: 3.99 },
-  { img: p2, tag: "Bestseller", name: "Barbecue", text: "Smoky, bold, delicious", price: 3.99 },
-  { img: p3, tag: "New", name: "White Cheddar", text: "Creamy and crunchy", price: 3.99 },
+  { img: delminsCartons, fit: "contain", tag: "Best seller", name: "Pani Puri Kit", text: "Authentic UP-style, 20 pcs", price: 399 },
+  { img: delminsPair, fit: "contain", tag: "New", name: "Family Pack", text: "Two boxes, crisp & tangy", price: 399 },
+  { img: insideKit, fit: "cover", tag: "Bestseller", name: "Complete Kit", text: "Peas, masala, mint & puris", price: 399 },
+  { img: kitSpread, fit: "cover", tag: "New", name: "Street Ritual Set", text: "Ready-to-eat pani puri kit", price: 399 },
 ];
 
 const INGREDIENTS = [
@@ -115,8 +115,8 @@ export default function App() {
       {isPrivacy ? <Legal key="privacy" title="Privacy Policy" text={privacyText} /> : isTerms ? <Legal key="terms" title="Terms and Conditions" text={termsText} /> : isAbout ? <About onNavigate={go} /> : isContact ? <Contact /> : isBlog ? <Blogs id={hash.slice(6)} onNavigate={go} /> : isComponent ? <Components onNavigate={go} /> : <>
       <Hero>
         <p className="abs eyebrow" style={at(23, 12.5)}>REAL SNACKS. REAL ENERGY.</p>
-        <h1 className="abs h-hero" style={at(24, 21)}>Snack<br />Smarter<span>Live brighter</span></h1>
-        <p className="abs lead" style={at(23, 98)}>Plant-based snacks with big flavor<br />and clean ingredients. Good for your<br />body, better for your day.</p>
+        <h1 className="abs h-hero" style={at(24, 21)}>Delmins<br />Pani Puri<span>Made in India</span></h1>
+        <p className="abs lead" style={at(23, 98)}>Puchka, Golgappa, Pani Puri.<br />Different names, one love.<br />The crunch that unites India.</p>
         <Pill tone="gold" className="abs shop" style={at(23, 124)} onClick={() => go("products")}>Shop now</Pill>
       </Hero>
 
@@ -139,12 +139,12 @@ export default function App() {
           {PRODUCTS.map((p, i) => (
             <article className="abs card" style={at([19.3, 96.8, 174, 251][i], 52.3, 71.7, 111.7)} key={p.name}>
               <div className="shot">
-                <img src={p.img} alt={p.name + " chickpea puffs"} />
+                <img src={p.img} alt={"Delmins " + p.name} style={p.fit === "contain" ? { objectFit: "contain", padding: "calc(3 * var(--u))" } : undefined} />
                 <span className="tag">{p.tag}</span>
               </div>
               <h3>{p.name}</h3>
               <p>{p.text}</p>
-              <div className="buy"><b>${p.price}</b><Pill small onClick={() => add(p)}>Add</Pill></div>
+              <div className="buy"><b>₹{p.price}</b><Pill small onClick={() => add(p)}>Add</Pill></div>
             </article>
           ))}
         </div>
@@ -169,8 +169,8 @@ export default function App() {
 
       <Promo />
 
-      <Zavri />
       <Lotek />
+      <Zavri />
       <Partners />
       <div className="about home-subscribe"><Flavor onShop={() => go("products")} /></div>
       <AppBanner />

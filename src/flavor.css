@@ -1,12 +1,55 @@
 @font-face { font-family: AN; src: url("./assets/fonts/Anton.woff"); }
-.flavor { position: relative; overflow: hidden; display: flex; align-items: center; aspect-ratio: 364 / 168; background: #113327; color: #ffc50b; border-radius: 22px; }
-.flavor > img { position: absolute; right: 3.5%; top: 5%; width: 53%; height: 90%; object-fit: contain; filter: drop-shadow(0 14px 16px #0008); }
-.flavor > div { position: relative; padding-left: 5%; }
+.flavor {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 4vw, 60px);
+  padding: 0 5%;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  aspect-ratio: 364 / 122;
+  max-height: 400px;
+  background:
+    radial-gradient(circle at 74% 52%, #245e47 0%, #163f30 38%, transparent 68%),
+    radial-gradient(circle at 12% 18%, #1d513d 0%, transparent 48%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 197, 11, 0.045) 0 1px,
+      transparent 1px 28px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 197, 11, 0.045) 0 1px,
+      transparent 1px 28px
+    ),
+    #113327;
+  color: #ffc50b;
+  border-radius: 22px;
+}
+.flavor::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 74% 52%, transparent 22%, rgba(255, 197, 11, 0.07) 22.3%, transparent 22.7%),
+    radial-gradient(circle at 74% 52%, transparent 32%, rgba(255, 197, 11, 0.05) 32.3%, transparent 32.7%),
+    radial-gradient(circle at 74% 52%, transparent 42%, rgba(255, 197, 11, 0.04) 42.3%, transparent 42.7%),
+    radial-gradient(rgba(255, 197, 11, 0.14) 1.2px, transparent 1.2px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+  background-position: 0 0, 0 0, 0 0, 14px 14px;
+  pointer-events: none;
+  z-index: 0;
+}
+.flavor > img { position: relative; z-index: 1; order: 2; flex: 0 1 46%; max-width: 520px; height: 90%; object-fit: contain; filter: drop-shadow(0 14px 16px #0008); }
+.flavor > div { position: relative; z-index: 1; order: 1; flex: 0 1 auto; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0; }
 .flavor > .doodles { position: absolute; inset: 0; padding: 0; }
 .doodles svg { position: absolute; left: var(--x); top: var(--y); width: var(--w); aspect-ratio: 1; overflow: visible; }
-.about .flavor h2 { font-family: AN, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(40px, 7.6vw, 90px); line-height: 1.16; }
+.about .flavor h2 { font-family: AN, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(32px, 5.2vw, 66px); line-height: 1.15; }
 .flavor h2 span { display: block; color: #fff; }
-.flavor p { color: #faf5ed; font-weight: 400; font-size: clamp(13px, 1.45vw, 17px); margin: 14px 0 22px; }
+.flavor p { color: #faf5ed; font-weight: 400; font-size: clamp(13px, 1.45vw, 17px); margin: 10px 0 18px; }
 @media (max-width: 800px) {
   .flavor { aspect-ratio: auto; flex-direction: column; align-items: stretch; }
   .flavor > div { padding: 32px 26px 24px; }

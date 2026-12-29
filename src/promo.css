@@ -1,0 +1,37 @@
+/* the two 3D photo panels; --px / --py run from -1 to 1 and are set by useTilt.js */
+.panel3d { --px: 0; --py: 0; perspective: 1400px; }
+/* laid out at double size and shown at half, so tilted text and photos stay sharp (same trick as hero.css) */
+.p3-tilt { position: absolute; left: 0; top: 0; width: 200%; height: 200%; zoom: 2; transform-origin: 0 0; transform: translate(25%, 25%) rotateY(calc(var(--px) * 5deg)) rotateX(calc(var(--py) * -5deg)) translate(-25%, -25%) scale(.5); }
+.p3-art { position: absolute; inset: 0; border-radius: calc(4 * var(--u)); box-shadow: calc(var(--px) * -10px) 16px 28px -16px #3b1d1c80; }
+.p3-clip { position: absolute; inset: 0; perspective: 1100px; clip-path: inset(0 round calc(4 * var(--u))); }
+/* the box may rise above the top edge */
+.p3-clip.open { clip-path: inset(calc(-10 * var(--u)) 0 0 0 round 0 0 calc(4 * var(--u)) calc(4 * var(--u))); }
+/* same shape as the full photo, so every piece keeps its place */
+.p3-stage { position: absolute; }
+.kraft .p3-stage { left: 50%; top: 0; height: 100%; aspect-ratio: 1765 / 891; margin-left: -52.1%; }
+.mint .p3-stage { left: 0; top: -8.2%; width: 100%; aspect-ratio: 1687 / 932; }
+.p3-back { display: block; width: 100%; transform: scale(1.03) translate(calc(var(--px) * -1%), calc(var(--py) * -.9%)); }
+.p3-stage.deep { transform-style: preserve-3d; transform: rotateY(calc(var(--px) * 13deg)) rotateX(calc(var(--py) * -11deg)); }
+.kraft .p3-stage.deep { transform-origin: 49% 48%; }
+.mint .p3-stage.deep { transform-origin: 86% 52%; }
+.p3-shadow, .p3-box { position: absolute; }
+.p3-shadow { transform: translate(calc(2% + var(--px) * -4%), calc(5% + var(--py) * -4%)); }
+.p3-box { transform: translateZ(60px) scale(1.1); }
+/* this box is cut off by the edge of its photo, so it turns less and reaches past the panel */
+.mint .p3-stage.deep { transform: rotateY(calc(var(--px) * 7deg)) rotateX(calc(var(--py) * -9deg)); }
+.mint .p3-box { transform: translateZ(40px) translateX(calc(max(0, var(--px)) * 6%)) scale(1.03); transform-origin: 0 60%; }
+.mint .p3-shadow { opacity: .45; transform: translate(calc(var(--px) * -2.5%), calc(3% + var(--py) * -2.5%)); }
+/* the words float in front and move a little */
+.p3-tilt > :not(.p3-art) { translate: calc(var(--px) * 7px) calc(var(--py) * 5px); }
+
+@media (max-width: 700px) {
+  .promo .panel3d { width: 100%; }
+  .promo .kraft { position: relative; left: 0; top: 0; height: auto; aspect-ratio: 1765 / 891; }
+  .kraft .p3-stage { left: 0; margin: 0; width: 100%; height: auto; }
+  .promo .mint { height: auto; display: flex; flex-direction: column; align-items: flex-start; }
+  .mint .p3-tilt { display: contents; zoom: 1; }
+  .mint .p3-art { position: relative; inset: auto; order: 9; width: 100%; height: calc(94 * var(--u)); margin-top: calc(6 * var(--u)); }
+  .mint .p3-stage { top: 0; }
+  .p3-art { border-radius: 0; box-shadow: none; }
+  .p3-clip, .kraft .p3-clip.open { clip-path: inset(0); }
+}

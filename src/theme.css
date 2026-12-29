@@ -1,0 +1,82 @@
+/* Dark green theme, currently off. Import it in main.jsx after styles.css to turn it on. */
+:root { --g0: #113327; --g1: #1b4636; --g2: #0b261c; --line: #faf5ed2b; --muted: #bfd0c6; --sun: #fac945; --ink: #113327; --cream: #faf5ed; }
+body { background: var(--g0); color: var(--cream); }
+
+/* header and open areas of the home page */
+.header, .features, .drawer { color: var(--cream); }
+.drawer { background: var(--g1); }
+.drawer .total { border-color: var(--line); }
+button:focus-visible { outline-color: var(--sun); }
+.circle { background: var(--sun); color: var(--g0); }
+.rule { background: var(--line); }
+.toast { background: var(--cream); color: var(--g0); }
+
+/* panels that stay light keep green text */
+.hero, .favorites, .promo, .au-head, .bl-head, .ct-head, .ct-form, .bl-card, .fm-feature, .fm-card { color: var(--g0); }
+.panel, .au-head, .bl-head, .ct-head { background-color: #fcde87; }
+
+.good { color: var(--cream); }
+.ing img { mix-blend-mode: normal; border-radius: 50%; }
+.ing p { color: var(--muted); }
+.good .btn { background: var(--sun); color: var(--g0); }
+
+/* dish showcase */
+.lotek { color: var(--cream); background: radial-gradient(circle at 22% 38%, #24594500, #0000 60%), radial-gradient(circle at 22% 38%, #2a5e49, var(--g0) 55%); }
+.l-swoosh path { opacity: .06; }
+.l-halo::before { background: #ffffff14; }
+.l-halo i { border-color: var(--sun); }
+.lotek button.watch { background: var(--cream); color: var(--g0); }
+.l-thumb { background: #ffffff12; }
+.l-thumb:hover { background: #ffffff22; }
+.l-thumb.on { background: var(--cream); color: var(--g0); border-color: var(--sun); }
+.l-arrow, .l-votes button, .l-tabs [aria-selected="true"], .l-quote { color: var(--g0); }
+.l-card { background: var(--g1); color: var(--cream); box-shadow: 0 16px 40px #0006; }
+.l-tabs { background: #ffffff14; }
+.l-chips span { background: #ffffff1f; }
+.l-card li { background: #ffffff14; }
+.l-votes [aria-pressed="true"] { color: #fff; }
+
+.partners { background: var(--g2); }
+.partners li { color: #8fa89b; }
+
+.farmapp, .appbanner { background-color: var(--g0); }
+
+/* footer */
+.footer { color: var(--cream); }
+.ft-edge path { fill: var(--g2); }
+.ft-main { background: var(--g2); }
+.footer h2, .footer h3 { color: var(--sun); }
+.footer .ft-buttons button { border-color: var(--cream); color: var(--cream); }
+.footer .ft-buttons button:hover { background: var(--sun); border-color: var(--sun); color: var(--g0); }
+.footer button:focus-visible, .footer input:focus-visible { outline-color: var(--sun); }
+.ft-find input { border-color: #faf5ed66; }
+.ft-find input::placeholder { color: #faf5edaa; }
+.ft-bar { background: #071b14; }
+.ft-bar span { color: var(--muted); }
+
+/* about, contact, blogs */
+.au-cta, .ct-info, .farm, .faq { background: var(--g1); color: var(--cream); }
+.about .au-cta button { border-color: var(--cream); }
+.about .au-cta button:first-child { background: var(--sun); border-color: var(--sun); color: var(--g0); }
+.fm-pill, .faq-pill { background: #ffffff1a; color: var(--sun); }
+.fm-top p, .faq-lead { color: var(--muted); }
+.farm .fm-tabs button[aria-pressed="true"] { background: var(--sun); color: var(--g0); }
+.fm-tag { background: #e8efe9; color: var(--g0); }
+.farm .fm-read { background: var(--g0); }
+.fm-body strong { color: var(--g0); }
+.faq-card { background: var(--cream); color: var(--g0); }
+.faq .faq-item h3 button { color: var(--g0); }
+.bl-article { color: var(--cream); }
+.bl-intro { color: var(--muted); }
+.bl-article .bl-tag { color: var(--g0); }
+.blogs img.cut { mix-blend-mode: normal; }
+
+@media (max-width: 700px) {
+  .farmapp { background: #5fb4fd; }
+  .lotek { color: var(--cream); }
+}
+
+.ing img { background: #faf6ef; border-radius: calc(4 * var(--u)); }
+.z-wave path { fill: var(--g0); }
+.lotek button.l-arrow { color: var(--g0); }
+.lotek button.l-arrow:hover { color: #fff; }

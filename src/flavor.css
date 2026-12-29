@@ -1,0 +1,22 @@
+@font-face { font-family: AN; src: url("./assets/fonts/Anton.woff"); }
+.flavor { position: relative; overflow: hidden; display: flex; align-items: center; aspect-ratio: 364 / 168; background: #113327; color: #ffc50b; border-radius: 22px; }
+.flavor > img { position: absolute; right: 3.5%; top: 5%; width: 53%; height: 90%; object-fit: contain; filter: drop-shadow(0 14px 16px #0008); }
+.flavor > div { position: relative; padding-left: 5%; }
+.flavor > .doodles { position: absolute; inset: 0; padding: 0; }
+.doodles svg { position: absolute; left: var(--x); top: var(--y); width: var(--w); aspect-ratio: 1; overflow: visible; }
+.about .flavor h2 { font-family: AN, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(40px, 7.6vw, 90px); line-height: 1.16; }
+.flavor h2 span { display: block; color: #fff; }
+.flavor p { color: #faf5ed; font-weight: 400; font-size: clamp(13px, 1.45vw, 17px); margin: 14px 0 22px; }
+@media (max-width: 800px) {
+  .flavor { aspect-ratio: auto; flex-direction: column; align-items: stretch; }
+  .flavor > div { padding: 32px 26px 24px; }
+  .about .flavor h2 { font-size: clamp(52px, 17vw, 90px); }
+  .flavor > img { order: 2; position: static; width: 100%; height: auto; padding: 0 18px 26px; }
+  .flavor > .doodles { padding: 0; }
+  .doodles .wide { display: none; }
+  .doodles .p1 { left: 78%; top: 4%; width: 17%; }
+  .doodles .p2 { left: 80%; top: 41%; width: 14%; }
+  .doodles .p3 { left: 70%; top: 14%; width: 5%; }
+  .doodles .p4 { left: 5%; top: 56%; width: 13%; }
+  .doodles .p5 { left: 85%; top: 82%; width: 12%; }
+}

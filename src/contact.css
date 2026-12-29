@@ -1,0 +1,9 @@
+.contact { max-width: 1200px; margin: 0 auto; padding: 8px 24px 72px; }
+
+/* even space between the sections of the page */
+main.contact > .team { margin-top: 0; }
+main.contact > .trade, main.contact > .faq { margin-top: 28px; }
+@media (max-width: 800px) {
+  .contact { padding: 8px 14px 48px; }
+  main.contact > .trade, main.contact > .faq { margin-top: 20px; }
+}

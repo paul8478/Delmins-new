@@ -1,0 +1,18 @@
+/* type on the Blogs page and its articles: headings in Anton, descriptions in Poppins Regular */
+@font-face { font-family: AN; src: url("./assets/fonts/Anton.woff"); }
+.type.type :is(h1, h2, h3) { font-family: AN, Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .005em; line-height: 1.2; text-wrap: balance; }
+.type.type :is(.jc-copy p, .fm-top p, .fm-feature p, .fm-body p, header div > p, .ar-lead, .ar-parts p, .ar-steps p, .ar-list li, .ar-numbers li, .ar-body > p:not(.ar-quote, .ar-note)) { font-family: P, sans-serif; font-weight: 400; }
+/* Anton is narrow, so headings are a little larger than before */
+.type.type .jc-copy h2 { font-size: clamp(32px, 3.6vw, 44px); }
+.type.type .farm h2 { font-size: clamp(38px, 5.2vw, 62px); }
+.type.type .fm-feature h3 { font-size: clamp(27px, 2.9vw, 35px); }
+.type.type .fm-body h3 { font-size: 21px; line-height: 1.32; }
+.article.type header h1 { font-size: clamp(36px, 4.8vw, 56px); }
+.type.type .ar-body h2 { font-size: clamp(27px, 3.2vw, 36px); }
+.type.type :is(.ar-parts, .ar-steps) h3 { font-size: 23px; }
+.type.type .ar-list h2 { font-size: 26px; }
+/* titles in the brand brown, descriptions in black; the words directly on dark green stay light */
+.type.type :is(h1, h2, h3) { color: #3b1d1c; }
+.type.type :is(.jc-copy p, .fm-feature p, .fm-body p, .ar-body > p:not(.ar-quote, .ar-note), .ar-parts p, .ar-steps p, .ar-list li, .ar-numbers li) { color: #000; }
+.article.type header div > p { color: #000; }
+.type.type .farm > h2 { color: #faf5ed; }

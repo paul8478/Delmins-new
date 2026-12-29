@@ -1,0 +1,14 @@
+/* type on the Our Journey page: headings in Anton, descriptions in Poppins Regular */
+@font-face { font-family: AN; src: url("./assets/fonts/Anton.woff"); }
+.journey.journey :is(h1, h2, h3, .in-copy strong) { font-family: AN, Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .005em; line-height: 1.18; }
+.journey.journey :is(.b3-copy > :is(span, p:not(:first-child)), .co-copy p:not(.co-label), .tr-lead, .tr-text, li p, .in-copy > span) { font-family: P, sans-serif; font-weight: 400; }
+/* every title in the brand brown; the values cards stay white because they sit on dark photos */
+.journey.journey :is(h1, h2, h3) { color: #3b1d1c; }
+.journey.journey :is(.b3-copy > :is(span, p:not(:first-child)), .co-copy p:not(.co-label), .tr-lead, .tr-text, li p) { color: #000; }
+.journey.journey .b3-copy h1 { font-size: clamp(40px, 5vw, 62px); }
+.journey.journey .company h2 { font-size: clamp(32px, 3.9vw, 48px); }
+.journey.journey .trusted h2 { font-size: clamp(34px, 4.2vw, 52px); }
+.journey.journey .au-cta h2 { font-size: clamp(32px, 4.4vw, 54px); }
+.journey.journey .trusted h3 { font-size: 20px; }
+.journey.journey .in-copy strong { font-size: 27px; }
+.journey.journey button:first-child > .in-copy strong { font-size: 36px; }

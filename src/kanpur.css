@@ -1,0 +1,31 @@
+/* --px / --py run from -1 to 1 and are set by useTilt.js */
+.kanpur { --px: 0; --py: 0; position: relative; display: grid; grid-template-columns: 42fr 58fr; color: #14532d; margin-bottom: 28px; }
+.jc-defs { position: absolute; width: 0; height: 0; }
+.kp-layer { position: absolute; inset: 0; pointer-events: none; }
+.kp-layer.torn { background: #e2f4d7; clip-path: url(#jc-wave); }
+.kp-layer.clear { background: none; }
+.kp-layer.open { clip-path: url(#jc-open); }
+.kp-frame { position: absolute; left: 0; top: 0; width: 42%; height: 100%; clip-path: inset(-20% 0 0 0); }
+/* all three pictures have the same shape and cover the frame in the same way */
+.kp-frame img { display: block; height: 100%; aspect-ratio: 1672 / 941; }
+.kp-sky, .kp-trees, .kp-stage { position: absolute; top: 0; left: 76%; height: 100%; aspect-ratio: 1672 / 941; }
+.kp-sky { transform: translate(calc(-76% - var(--px) * .9%), calc(var(--py) * -.8%)) scale(1.05); }
+.kp-stage { transform: translateX(-76%); perspective: 1200px; }
+.kp-tower { transform-origin: 64% 100%; transform: translate(calc(var(--px) * 1.5%), calc(1.8% + var(--py) * .6%)) scale(1.095) rotateY(calc(var(--px) * 15deg)) rotateX(calc(var(--py) * -4deg)); filter: drop-shadow(0 0 7px #2a120659); }
+.kp-trees { transform: translate(calc(-76% + var(--px) * 2.6%), calc(-1% + var(--py) * 1.4%)) scale(1.05); }
+.jc-copy { position: relative; grid-column: 2; }
+.jc-copy { align-self: center; padding: 52px clamp(24px, 4vw, 52px) 56px clamp(28px, 4.4vw, 56px); }
+.jc-copy h2 { font-family: LO, serif; font-weight: 700; font-size: clamp(28px, 3vw, 36px); line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
+.jc-star { display: flex; align-items: center; gap: 16px; margin: 14px 0; color: #db432f; font-size: 20px; line-height: 1; }
+.jc-star::before, .jc-star::after { content: ""; width: 60px; height: 1.5px; background: #14532d55; }
+.jc-copy p { font-size: 15px; line-height: 1.65; color: #2f4034; }
+.jc-copy p + p { margin-top: 10px; }
+.kanpur .pill { margin-top: 20px; }
+@media (max-width: 800px) {
+  .kanpur { grid-template-columns: minmax(0, 1fr); }
+  .kp-layer.torn { clip-path: url(#jc-wave-m); }
+  .kp-layer.open { clip-path: url(#jc-open-m); }
+  .kp-frame { width: 100%; height: auto; aspect-ratio: 1.35; }
+  .kp-space { aspect-ratio: 1.35; }
+  .jc-copy { grid-column: 1; padding: 26px 22px 56px; }
+}

@@ -1,0 +1,11 @@
+/* No Tailwind base reset here, so the existing page keeps its look. */
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme {
+  --color-ink: #3b1d1c;
+  --color-cream: #faf5ed;
+  --color-sun: #f8c630;
+  --font-brand: P, sans-serif;
+}

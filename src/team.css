@@ -1,0 +1,54 @@
+.team { position: relative; overflow: hidden; margin-top: 56px; border-radius: 20px; padding: clamp(36px, 5vw, 60px) clamp(16px, 5vw, 64px) 22px; background: #f5f5f5; color: #12262a; text-align: center; }
+.team > * { position: relative; }
+.team .tm-wave { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tm-wave path { fill: #fafafa; }
+
+.team h2 { font-weight: 500; font-size: clamp(38px, 6vw, 68px); line-height: 1.15; letter-spacing: -.035em; }
+.team h2 em { font-family: LO, serif; font-style: normal; font-weight: 400; color: #55806a; }
+.team h2 span { position: relative; display: inline-block; isolation: isolate; }
+.team h2 svg { position: absolute; z-index: -1; left: -3%; top: 12%; width: 107%; height: 82%; }
+.team h2 path { fill: #84e3a0; }
+.tm-lead { max-width: 36em; margin: 14px auto 0; font-size: clamp(14px, 1.6vw, 17px); line-height: 1.5; color: #2c4a4b; text-wrap: balance; }
+
+.tm-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 270px)); justify-content: space-between; gap: clamp(24px, 6vw, 64px); margin-top: 48px; }
+.tm-slot { position: relative; }
+.team .tm-card { display: flex; flex-direction: column; width: 100%; border-radius: 18px; overflow: hidden; text-align: left; transition: rotate .45s cubic-bezier(.3, .8, .3, 1), translate .45s cubic-bezier(.3, .8, .3, 1), box-shadow .3s; }
+.tm-slot:not(.on) .tm-card { rotate: 3.4deg; translate: 0 30px; }
+.tm-slot:not(.on):last-child .tm-card, .tm-slot:not(.on):first-child .tm-card { rotate: -3.4deg; }
+.tm-slot:not(.on) .tm-card:hover { translate: 0 20px; box-shadow: 0 16px 34px #12262a26; }
+.team button:focus-visible, .team a:focus-visible { outline: 2px solid #12262a; outline-offset: 3px; }
+.tm-card img { width: 100%; aspect-ratio: 184 / 196; object-fit: cover; }
+.tm-text { display: block; flex: 1; width: 100%; min-height: 104px; padding: 16px 22px 18px; font-size: 13px; line-height: 1.4; }
+.tm-text strong { display: block; font-weight: 500; font-size: 18px; letter-spacing: -.01em; margin-bottom: 6px; }
+.tm-mint .tm-text { background: #84e3a0; }
+.tm-green .tm-text { background: #74cb96; }
+.tm-dark .tm-text { background: #12262a; color: #fff; }
+
+.tm-flower { position: absolute; z-index: 1; left: -36px; top: -36px; width: 76px; animation: tm-bloom .5s cubic-bezier(.3, 1.3, .5, 1) both; pointer-events: none; }
+.tm-flower path { fill: #6fce8d; }
+@keyframes tm-bloom { from { scale: 0; rotate: -90deg; } }
+
+.tm-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 24px; transition: opacity .3s; }
+.tm-slot:not(.on) .tm-meta { opacity: 0; }
+.tm-meta b { font-weight: 500; font-size: 14px; border: 1px solid #12262a; border-radius: 99px; padding: 9px 16px; margin-right: 4px; white-space: nowrap; }
+.tm-meta button, .tm-meta a { flex: none; width: 34px; height: 34px; border: 1px solid #cfd4d4; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 13px; color: #6d7a7b; text-decoration: none; transition: color .2s, border-color .2s; }
+.team .tm-meta button:hover, .tm-meta a:hover { color: #12262a; border-color: #12262a; }
+
+.tm-meta i { flex-basis: 100%; }
+.tm-bio { margin-top: 14px; font-size: 13.5px; line-height: 1.65; text-align: left; color: #2c4a4b; transition: opacity .3s; }
+.tm-slot:not(.on) .tm-bio { opacity: 0; }
+
+.tm-dashes { display: flex; justify-content: center; gap: 14px; margin-top: 18px; }
+.tm-dashes button { width: 38px; height: 26px; background: linear-gradient(#b9bfc0, #b9bfc0) center / 100% 3px no-repeat; transition: width .3s; }
+.tm-dashes button[aria-pressed="true"] { width: 74px; background-image: linear-gradient(#12262a, #12262a); }
+.tm-note { font-size: 13px; min-height: 1.5em; }
+
+/* phones: one person at a time, switched with the dashes */
+@media (max-width: 700px) {
+  .team { margin-top: 32px; }
+  .tm-cards { grid-template-columns: minmax(0, 270px); justify-content: center; }
+  .tm-slot:not(.on) { display: none; }
+  .tm-flower { left: -26px; top: -30px; width: 66px; }
+  .tm-dashes button { height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .tm-flower { animation: none; } }

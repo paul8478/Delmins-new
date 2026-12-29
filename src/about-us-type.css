@@ -1,0 +1,14 @@
+/* type on the About Us page: headings in Anton, descriptions in Poppins Regular */
+@font-face { font-family: AN; src: url("./assets/fonts/Anton.woff"); }
+.type-us.type-us :is(h1, h2, h2 em, .tm-text strong, .faq-item h3 button) { font-family: AN, Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .005em; }
+.type-us.type-us :is(.tm-lead, .tm-text > span, .tm-bio, .td-copy > p:last-child, .faq-lead, .faq-answer p) { font-family: P, sans-serif; font-weight: 400; }
+/* Anton is narrow, so headings are a little larger than before */
+.type-us.type-us .team h2 { font-size: clamp(38px, 6.6vw, 76px); line-height: 1.2; }
+.type-us.type-us .tm-text strong { font-size: 24px; line-height: 1.25; }
+.type-us.type-us .trade h2 { font-size: clamp(36px, 4.6vw, 56px); line-height: 1.16; }
+.type-us.type-us .faq h2 { font-size: clamp(34px, 5.2vw, 60px); line-height: 1.2; }
+.type-us.type-us .faq-item h3 button { font-size: 20px; line-height: 1.35; }
+.type-us.type-us .faq-item h3 i { font-family: P, sans-serif; font-size: 24px; }
+/* titles in the brand brown, descriptions in black; the dark green panel and the dark card keep light text */
+.type-us.type-us :is(.team h2, .team h2 em, .faq h2, .faq-item h3 button, .tm-card:not(.tm-dark) strong) { color: #3b1d1c; }
+.type-us.type-us :is(.tm-lead, .tm-card:not(.tm-dark) .tm-text > span, .tm-bio, .faq-lead, .faq-answer p) { color: #000; }

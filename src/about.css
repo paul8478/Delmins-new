@@ -1,0 +1,7 @@
+.about { max-width: 1200px; margin: 0 auto; padding: 8px 24px 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
+.about h2 { font-size: clamp(26px, 3.6vw, 42px); line-height: 1.15; }
+.au-cta { background: #e2e9d4; border-radius: 20px; padding: 48px 24px; text-align: center; }
+.au-cta div { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 22px; }
+@media (max-width: 800px) {
+  .about { padding: 8px 14px 48px; gap: 40px; }
+}

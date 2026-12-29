@@ -1,0 +1,11 @@
+/* --px / --py run from -1 to 1 and are set by useTilt.js; --up is 1 while the mouse is over the picture */
+.lift { --px: 0; --py: 0; --up: 0; display: grid; place-items: center; }
+.lift:hover { --up: 1; }
+.lf-box { position: relative; width: 100%; aspect-ratio: 900 / 645; perspective: 700px; }
+.lf-turn { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 60%; transform: translateY(calc(var(--up) * -5%)) scale(calc(1 + var(--up) * .06)) rotateY(calc(var(--px) * 24deg)) rotateX(calc(var(--py) * -18deg)); transition: transform .12s linear; }
+/* front layers are drawn a little smaller, so at rest every layer lines up exactly */
+.lf-turn img { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(var(--z)) scale(calc(1 - var(--k, 0))); }
+/* the shadow stays on the ground: it slides away and softens as the picture lifts */
+.lf-shadow { position: absolute; height: 11%; border-radius: 50%; background: radial-gradient(closest-side, #5a3a1c90, #5a3a1c00); transform: translate(calc(var(--px) * -7%), calc(var(--up) * 22%)) scale(calc(1 + var(--up) * .1)); opacity: calc(1 - var(--up) * .3); transition: transform .3s, opacity .3s; }
+@media (max-width: 700px) { .good .lift.abs { position: relative; left: 0; top: 0; width: calc(80 * var(--u)); height: auto; } }
+@media (prefers-reduced-motion: reduce) { .lift:hover { --up: 0; } }

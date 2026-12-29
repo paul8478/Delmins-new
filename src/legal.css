@@ -1,0 +1,25 @@
+@font-face { font-family: AN; src: url("./assets/fonts/Anton.woff"); }
+.legal { max-width: 1200px; margin: 0 auto; padding: 8px 24px 72px; font-family: P, sans-serif; font-weight: 400; color: #000; }
+.legal :is(h1, h2) { font-family: AN, Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .005em; line-height: 1.2; color: #3b1d1c; text-wrap: balance; }
+.pv-head { background: #fcde87; border-radius: 20px; padding: clamp(28px, 6vw, 56px); margin-bottom: 28px; }
+.pv-head h1 { font-size: clamp(44px, 7vw, 84px); line-height: 1.12; }
+.pv-main { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 28px; align-items: start; }
+.legal nav { position: sticky; top: 20px; background: #fff; border-radius: 20px; padding: 26px 24px; }
+.legal nav h2 { font-size: 21px; margin-bottom: 8px; }
+.legal nav button { display: block; width: 100%; text-align: left; font-size: 14px; line-height: 1.45; padding: 7px 0; }
+.legal nav button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pv-text { background: #fff; border-radius: 20px; padding: clamp(24px, 4.5vw, 56px); }
+.pv-text section { max-width: 46em; scroll-margin-top: 24px; }
+.pv-text section + section { margin-top: 44px; }
+.pv-text h2 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 14px; }
+.pv-text :is(p, li, address) { font-size: 16px; line-height: 1.75; }
+.pv-text * + p, .pv-text * + ul, .pv-text * + address { margin-top: 14px; }
+.pv-text h2 + p { margin-top: 0; }
+.pv-text ul { padding-left: 22px; }
+.pv-text li + li { margin-top: 10px; }
+.pv-text li::marker { color: #db432f; }
+.pv-text a { color: #17693a; overflow-wrap: anywhere; text-underline-offset: 3px; }
+.pv-text address { font-style: normal; }
+.pv-text address span { display: block; }
+.pv-text address span:first-child { font-weight: 700; }
+@media (max-width: 860px) { .legal { padding: 8px 14px 48px; } .pv-main { grid-template-columns: minmax(0, 1fr); gap: 20px; } .legal nav { position: static; } .pv-text :is(p, li, address) { font-size: 15px; } }

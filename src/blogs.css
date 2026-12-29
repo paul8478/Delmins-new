@@ -1,0 +1,2 @@
+.blogs { max-width: 1200px; margin: 0 auto; padding: 8px 24px 72px; min-height: 70vh; }
+@media (max-width: 700px) { .blogs { padding: 8px 14px 48px; } }

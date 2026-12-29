@@ -1,0 +1,17 @@
+.farmapp { --g: calc(100vw / 366); position: relative; background: #fbfaf6; color: #0c1420; }
+.farmapp > img { width: 100%; }
+.fa-copy { position: absolute; left: calc(49 * var(--g)); top: calc(58 * var(--g)); white-space: nowrap; }
+.fa-pill { display: inline-block; background: #fff; border-radius: 99px; padding: calc(1 * var(--g)) calc(3 * var(--g)); font-size: calc(3 * var(--g)); font-weight: 500; rotate: -5deg; }
+.fa-copy h2 { font-family: LI, sans-serif; font-weight: 800; font-size: calc(11.500 * var(--g)); line-height: 1.3; letter-spacing: -.02em; margin-top: calc(2 * var(--g)); }
+.fa-copy p { font-size: calc(3.500 * var(--g)); line-height: 1.9; margin-top: calc(3 * var(--g)); color: #16324d; }
+.fa-copy .pill { margin-top: calc(6 * var(--g)); }
+@media (max-width: 700px) {
+  .farmapp { --g: calc(100vw / 180); background: #5fb4fd; display: flex; flex-direction: column; }
+  .farmapp > img { order: 2; margin-top: calc(-11 * var(--g)); clip-path: inset(calc(11 * var(--g)) 0 0); }
+  .fa-copy { position: static; padding: calc(16 * var(--g)) calc(12 * var(--g)) calc(10 * var(--g)); }
+  .fa-pill { font-size: calc(5.500 * var(--g)); padding: calc(2 * var(--g)) calc(5 * var(--g)); }
+  .fa-copy h2 { font-size: calc(15 * var(--g)); margin-top: calc(6 * var(--g)); }
+  .fa-copy p { white-space: normal; font-size: calc(6 * var(--g)); margin-top: calc(5 * var(--g)); }
+  .fa-copy p br { display: none; }
+  .farmapp > img { width: 100%; height: calc(175 * var(--g)); object-fit: cover; object-position: 78% bottom; }
+}

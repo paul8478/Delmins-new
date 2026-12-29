@@ -1,0 +1,30 @@
+@font-face { font-family: AN; src: url("./assets/fonts/Anton.woff"); }
+/* --px / --py run from -1 to 1 and are set by useTilt.js */
+.sec.hero { --px: 0; --py: 0; color: #fff8e8; perspective: 1600px; }
+/* Browsers draw tilted groups at normal resolution, which looks soft on sharp screens.
+   So the banner is laid out at double size (zoom) and shown at half (scale). */
+.hero-tilt { position: absolute; left: 0; top: 0; width: 200%; height: 200%; zoom: 2; transform-origin: 0 0; transform: translate(25%, 25%) rotateY(calc(var(--px) * 4deg)) rotateX(calc(var(--py) * -3.5deg)) translate(-25%, -25%) scale(.5); }
+.sec.hero .bg { position: absolute; left: calc(9.5 * var(--u)); top: calc(.3 * var(--u)); width: calc(322.3 * var(--u)); height: calc(148.7 * var(--u)); background: #04318a; box-shadow: calc(var(--px) * -16px) 24px 40px -20px #04184a99; }
+.h3-clip { position: absolute; inset: 0; perspective: 1300px; clip-path: inset(0 round calc(4 * var(--u))); }
+.h3-clip.open { clip-path: inset(calc(-9 * var(--u)) 0 0 0 round 0 0 calc(4 * var(--u)) calc(4 * var(--u))); }
+/* same shape as the full artwork, so every piece keeps its place */
+.h3-stage { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1670 / 942; }
+.h3-back { width: 100%; transform: scale(1.05) translate(calc(var(--px) * -1.4%), calc(var(--py) * -1.2%)); }
+.h3-stage.deep { transform-style: preserve-3d; transform-origin: 77% 40%; transform: translateY(-2%) scale(1.03) rotateY(calc(var(--px) * 14deg)) rotateX(calc(var(--py) * -9deg)); }
+.deep > img { position: absolute; width: calc(var(--w) * 1%); transform: translateZ(var(--z)); backface-visibility: hidden; }
+
+/* text floats in front and moves a little against the artwork */
+.hero-tilt > :not(.bg) { translate: calc(var(--px) * 9px) calc(var(--py) * 6px); }
+/* banner heading: real text in Anton, the same font as the subscribe heading */
+.sec.hero .h-hero { width: auto; height: auto; font-family: AN, Impact, sans-serif; font-weight: 400; text-transform: uppercase; white-space: nowrap; rotate: -5deg; transform-origin: 0 60%; font-size: calc(26.5 * var(--u)); line-height: 1.02; filter: drop-shadow(2px 2px 0 #e8452f) drop-shadow(2px 2px 0 #b92c1c) drop-shadow(4px 6px 5px #0005); }
+.h-hero span { display: block; margin-top: .12em; font-size: .56em; line-height: 1.1; }
+
+@media (max-width: 700px) {
+  .sec.hero { background: #04318a; }
+  .hero-tilt { display: contents; zoom: 1; }
+  .sec.hero .bg { position: relative; left: auto; top: auto; order: 9; width: calc(100% + 18 * var(--u)); height: calc(158 * var(--u)); border-radius: 0; box-shadow: none; }
+  .sec.hero .h-hero { font-size: calc(37 * var(--u)); margin-top: calc(3 * var(--u)); }
+  .h3-clip, .h3-clip.open { inset: auto; left: 0; top: 0; width: 300%; height: 300%; zoom: 3; transform-origin: 0 0; transform: scale(.33333); clip-path: inset(0); }
+  .h3-stage { left: auto; right: calc(-3 * var(--u)); width: auto; height: 100%; }
+  .h3-stage.deep { transform: scale(1) rotateY(calc(var(--px) * 14deg)) rotateX(calc(var(--py) * -9deg)); }
+}

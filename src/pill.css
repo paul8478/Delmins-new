@@ -1,0 +1,19 @@
+/* change size and shape here for every button on the site */
+.pill.pill { --bg: #3b1d1c; --fg: #fff; --hover: #5a2f2d; display: inline-flex; align-items: center; justify-content: center; gap: .55em; width: auto; height: auto; padding: .95em 1.85em; border-radius: 99px; background: var(--bg); color: var(--fg); font-family: P, sans-serif; font-weight: 500; font-size: clamp(12px, 1.15vw, 15px); line-height: 1.4; letter-spacing: 0; text-transform: none; text-decoration: none; white-space: nowrap; transition: background .2s, color .2s, transform .2s; }
+.pill.pill svg { flex: none; width: 1.45em; height: auto; margin: 0; color: inherit; transition: translate .2s; }
+.pill.pill:hover { background: var(--hover); transform: translateY(-2px); }
+.pill.pill:hover svg { translate: 3px 0; }
+.pill.pill:focus-visible { outline: 2px solid var(--focus, currentColor); outline-offset: 3px; }
+.pill.is-back svg { scale: -1 1; }
+.pill.is-back:hover svg { translate: -3px 0; }
+.pill.is-small { padding: .7em 1.15em; font-size: clamp(11px, 1vw, 13px); }
+
+.pill.is-black { --bg: #000; --hover: #2a2a2a; }
+.pill.is-gold { --bg: #ffc50b; --fg: #2b2527; --hover: #ffd84f; }
+.pill.is-green { --bg: #17693a; --hover: #0f4d29; }
+.pill.is-maroon { --bg: #4a2024; --hover: #2f1215; }
+.pill.is-cream { --bg: #faf5ed; --fg: #113327; --hover: #fff; }
+.pill.is-line { --bg: #0000; --fg: inherit; --hover: #8882; box-shadow: inset 0 0 0 1.5px currentColor; }
+
+@media (max-width: 700px) { .pill.pill { font-size: 14px; } .pill.is-small { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .pill.pill, .pill.pill svg { transition: none; } }

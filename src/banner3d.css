@@ -1,0 +1,23 @@
+/* --px / --py run from -1 to 1 and are set by Banner3D.jsx */
+.b3 { --px: 0; --py: 0; perspective: 1400px; }
+.b3-card { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; min-height: 340px; border-radius: 20px; background: radial-gradient(circle at 72% 45%, #ffe189, #fad564 45%, #f6c443); transform-style: preserve-3d; transform: rotateY(calc(var(--px) * 5deg)) rotateX(calc(var(--py) * -4deg)); box-shadow: calc(var(--px) * -18px) calc(26px + var(--py) * -8px) 44px -18px #8a5a0066; }
+.b3-copy { align-self: center; padding: clamp(28px, 5vw, 56px); transform: translateZ(46px); }
+.b3-copy p { font-weight: 700; font-size: 12px; }
+.b3-copy h1 { font-size: clamp(34px, 4.6vw, 58px); line-height: 1.1; letter-spacing: -.02em; margin: 6px 0 16px; text-shadow: 1px 1px 0 #d9a02b, 2px 2px 0 #d9a02b, 3px 3px 0 #d9a02b, 4px 4px 0 #cf9422, 5px 6px 8px #8a5a0040; }
+
+.b3-scene { position: relative; }
+.b3-view { position: absolute; inset: 0; perspective: 1000px; clip-path: inset(-90px 0 0 -140px round 0 0 20px 0); }
+.b3-world { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(calc(var(--px) * 17deg)) rotateX(calc(var(--py) * -11deg)); }
+/* the boxes rise a little above the banner */
+.b3-world > img { position: absolute; left: 53%; top: -9%; height: 107%; width: auto; aspect-ratio: 1398 / 1061; transform: translateX(-50%) translateZ(var(--z)); }
+.b3-side { filter: brightness(.62) saturate(1.2); }
+.b3-world > .b3-shade { top: 0; filter: brightness(0) blur(14px); opacity: .3; }
+
+@media (max-width: 1000px) { .b3-world > img { top: 1%; height: 96%; } }
+@media (max-width: 800px) {
+  .b3-card { grid-template-columns: minmax(0, 1fr); }
+  .b3-copy { padding-bottom: 8px; }
+  .b3-scene { height: 0; padding-bottom: 72%; margin-top: 14px; }
+  .b3-world > img { left: 50%; top: -2%; }
+  .b3-view { clip-path: inset(-40px 0 0 0 round 0 0 20px 20px); }
+}

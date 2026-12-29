@@ -1,0 +1,17 @@
+@font-face { font-family: AN; src: url("./assets/fonts/Anton.woff"); }
+/* two crossing ribbons; --r is one pixel of the supplied design (1347 wide). */
+.ribbons { --r: calc(100vw / 1347); position: relative; height: calc(292 * var(--r)); margin-bottom: 30px; overflow: hidden; }
+.rb { position: absolute; left: -4%; width: 108%; height: calc(122 * var(--r)); display: flex; align-items: center; overflow: hidden; }
+.rb.gold { top: calc(40 * var(--r)); rotate: -2.5deg; background: #fdb326; color: #4c1913; }
+.rb.dark { top: calc(137 * var(--r)); rotate: 2deg; background: #113327; color: #f4eee3; }
+.rb svg { width: calc(26 * var(--r)); height: calc(26 * var(--r)); margin: 0 calc(28 * var(--r)); flex: none; }
+.rb.gold svg { color: #ea4e33; }
+.rb.dark svg { color: #fdb326; }
+.rb-track { display: flex; width: max-content; animation: rb-move 60s linear infinite; }
+.rb.dark .rb-track { animation-direction: reverse; }
+.ribbons:hover .rb-track { animation-play-state: paused; }
+.rb ul { display: flex; list-style: none; }
+.rb li { display: flex; align-items: center; font-family: AN, Impact, sans-serif; font-weight: 400; font-size: calc(54 * var(--r)); line-height: 1; letter-spacing: .015em; text-transform: uppercase; white-space: nowrap; }
+@keyframes rb-move { to { transform: translateX(-50%); } }
+@media (max-width: 700px) { .ribbons { --r: .5px; margin-bottom: 20px; } .rb.gold { rotate: -4deg; } .rb.dark { rotate: 3.500deg; } }
+@media (prefers-reduced-motion: reduce) { .rb-track { animation: none; } }

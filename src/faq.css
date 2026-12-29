@@ -1,0 +1,16 @@
+.faq { position: relative; overflow: hidden; margin-top: 56px; border-radius: 20px; padding: 48px 20px 40px; text-align: center; color: #111; background: linear-gradient(#fff 55%, #dcedfb); font-family: LI, P, sans-serif; }
+.faq h2 { font-family: LI, sans-serif; font-weight: 800; font-size: clamp(27px, 4.4vw, 48px); line-height: 1.22; letter-spacing: -.02em; }
+.faq-lead { font-family: P, sans-serif; font-size: 14px; line-height: 1.8; color: #76767c; max-width: 640px; margin: 16px auto 0; }
+.faq-card { position: relative; z-index: 1; max-width: 880px; margin: 40px auto 0; background: #fff; border-radius: 16px; box-shadow: 0 16px 50px #1d4f7a14; padding: 8px clamp(16px, 4vw, 48px); text-align: left; font-family: P, sans-serif; }
+.faq-item + .faq-item { border-top: 1px solid #eee; }
+.faq .faq-item h3 button { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 16px; text-align: left; padding: 24px 0; font-weight: 500; font-size: 15px; color: #111; }
+.faq-item i { font-style: normal; font-size: 22px; line-height: 1; flex: none; }
+.faq-answer { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s, visibility .3s; }
+.faq-answer > div { overflow: hidden; }
+.faq-item.open .faq-answer { grid-template-rows: 1fr; visibility: visible; }
+.faq-answer p { font-size: 13px; line-height: 1.9; color: #6c6c73; padding: 0 40px 22px 0; }
+.faq-leaf { position: absolute; pointer-events: none; }
+.faq-leaf.left { left: 1%; top: 22%; width: clamp(60px, 11vw, 130px); }
+.faq-leaf.right { right: -6px; bottom: 0; width: clamp(70px, 11vw, 130px); }
+.faq-leaf.splash { left: 4%; bottom: -4px; width: clamp(120px, 22vw, 250px); }
+@media (max-width: 700px) { .faq { padding: 36px 10px 48px; margin-top: 32px; } .faq-leaf.left { display: none; } }

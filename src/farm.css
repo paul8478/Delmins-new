@@ -1,0 +1,27 @@
+.farm { background: #113327; color: #faf5ed; border-radius: 20px; padding: clamp(18px, 4vw, 48px); font-family: P, sans-serif; }
+.fm-pill, .fm-tag { align-self: flex-start; display: inline-block; font-size: 11px; font-weight: 500; background: #f0f0f2; border-radius: 6px; padding: 4px 10px; }
+.fm-feature { display: grid; grid-template-columns: 320px minmax(0, 1fr); background: #fff; border-radius: 18px; overflow: hidden; }
+.fm-feature > img { width: 100%; height: 100%; min-height: 320px; object-fit: contain; background: #fbf9ef; }
+.fm-feature > div { display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 3vw, 36px); }
+.fm-feature h3 { font-family: LI, sans-serif; font-weight: 800; font-size: clamp(21px, 2.4vw, 28px); line-height: 1.3; }
+.fm-feature p { font-size: 13px; line-height: 1.9; color: #6c6c73; }
+.fm-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-top: auto; }
+.fm-meta { display: flex; flex-wrap: wrap; gap: 18px; font-size: 12px; color: #77777d; }
+.fm-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; align-items: start; }
+.fm-card { display: flex; flex-direction: column; height: 100%; text-align: left; background: #fff; border-radius: 18px; overflow: hidden; transition: translate .25s, box-shadow .25s; }
+.fm-card:hover { translate: 0 -4px; box-shadow: 0 12px 28px #0000001a; }
+.fm-card img { width: 100%; aspect-ratio: 356 / 218; object-fit: cover; }
+.fm-body { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 18px; font-size: 13px; line-height: 1.8; color: #6c6c73; }
+.fm-body h3 { font-size: 16px; line-height: 1.4; color: #0d0d0d; }
+.fm-body .fm-tag { color: #0d0d0d; }
+.fm-body .fm-foot { padding-top: 8px; }
+@media (max-width: 800px) {
+  .fm-feature, .fm-cards { grid-template-columns: minmax(0, 1fr); }
+  .fm-feature > img { min-height: 0; height: 260px; }
+}
+/* on the dark green background */
+.fm-pill { background: #fbce50; color: #113327; }
+.farm h2 { font-family: LI, sans-serif; font-weight: 800; font-size: clamp(30px, 4.4vw, 48px); line-height: 1.2; letter-spacing: -.02em; margin-top: 14px; }
+.fm-top { margin: 14px 0 28px; }
+.fm-top p { max-width: 520px; font-size: 14px; line-height: 1.8; color: #cfdcd4; }
+.fm-feature, .fm-card { color: #0d0d0d; }

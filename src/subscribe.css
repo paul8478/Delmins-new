@@ -1,0 +1,16 @@
+@font-face { font-family: AN; src: url("./assets/fonts/Anton.woff"); }
+.subscribe { display: grid; grid-template-columns: 1.65fr 1fr; gap: clamp(14px, 3.4vw, 40px); color: #4a2024; }
+.sb-photo { position: relative; overflow: hidden; min-height: 380px; border-radius: 22px; }
+/* taller than its frame, so it can drift without showing an edge */
+.sb-photo img { position: absolute; left: 0; top: -7%; width: 100%; height: 114%; object-fit: cover; object-position: 80% center; }
+.sb-word { display: inline-block; overflow: hidden; vertical-align: top; }
+.sb-word span { display: inline-block; }
+.sb-copy { background: #ffc50b; border-radius: 22px; padding: clamp(28px, 5vw, 60px); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.sb-copy > svg { width: 76px; }
+.about .subscribe h2 { font-family: AN, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(36px, 4.5vw, 58px); line-height: 1.14; max-width: 12em; margin: 24px 0 16px; }
+.sb-copy > p { font-weight: 400; font-size: clamp(15px, 1.7vw, 19px); line-height: 1.45; max-width: 42em; }
+.sb-text + .sb-text { margin-top: 12px; }
+@media (max-width: 800px) { .subscribe { grid-template-columns: minmax(0, 1fr); } .sb-photo { min-height: 0; aspect-ratio: 174 / 167; } }
+/* same left and right edges as the banner at the top of the page */
+.about.home-subscribe { max-width: none; padding: 40px calc(var(--side) + 9.5 * var(--u)); }
+@media (max-width: 700px) { .about.home-subscribe { padding: 32px 14px; } }

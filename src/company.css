@@ -1,0 +1,13 @@
+.company { display: grid; grid-template-columns: 1fr 1.06fr; align-items: center; gap: clamp(36px, 6vw, 80px); background: #fff; color: #0c0c0c; border-radius: 20px; padding: clamp(28px, 5vw, 60px); }
+.co-label { display: flex; align-items: center; gap: 14px; font-size: 14px; font-weight: 500; color: #3b1d1c; }
+.co-label::before { content: ""; width: 44px; height: 1px; background: currentColor; }
+.about .company h2 { color: #3b1d1c; font-size: clamp(26px, 3vw, 36px); line-height: 1.2; letter-spacing: -.015em; margin: 18px 0 20px; }
+.co-copy p:not(.co-label) { font-size: 14px; line-height: 1.75; color: #55555b; margin-bottom: 14px; }
+.company .pill { margin-top: 14px; }
+
+/* photo on a pink block */
+.co-art { position: relative; width: min(100% - 32px, 440px); margin: 0 auto 32px; left: 16px; }
+.co-art::before { content: ""; position: absolute; left: -32px; top: 20%; right: 18%; bottom: -32px; background: #ffd5f0; border-radius: 14px; }
+.co-art img { position: relative; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; }
+
+@media (max-width: 800px) { .company { grid-template-columns: minmax(0, 1fr); } }

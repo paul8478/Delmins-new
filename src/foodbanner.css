@@ -1,0 +1,13 @@
+/* --px / --py run from -1 to 1 and are set by useTilt.js */
+.bb { --px: 0; --py: 0; perspective: 1400px; margin-bottom: 28px; }
+.bb-card { position: relative; border-radius: 20px; background: radial-gradient(circle at 74% 45%, #ffecb0, #fcde87 48%, #f9d267); transform-style: preserve-3d; transform: rotateY(calc(var(--px) * 6deg)) rotateX(calc(var(--py) * -7deg)); box-shadow: calc(var(--px) * -16px) calc(20px + var(--py) * -6px) 36px -18px #8a5a0066; }
+.bb-copy { position: relative; padding: clamp(28px, 6vw, 56px); transform: translateZ(40px); }
+.bb.bb.bb.bb .bb-card .bb-copy > p { font-weight: 700; font-size: 12px; }
+.bb.bb.bb .bb-copy h1 { font-size: clamp(44px, 7vw, 84px); line-height: 1.12; text-shadow: 1px 1px 0 #dba63a, 2px 2px 0 #dba63a, 3px 3px 0 #dba63a, 4px 4px 0 #cf9422, 5px 7px 9px #8a5a0045; }
+.bb.bb.bb.bb .bb-copy > span { display: block; margin-top: 12px; font-family: P, sans-serif; font-weight: 400; color: #000; }
+.bb-food { position: absolute; right: 1.5%; top: 0; width: var(--area); height: 100%; transform-style: preserve-3d; pointer-events: none; }
+.bb-food img { position: absolute; transform: translateZ(var(--z)) rotate(var(--r)); filter: drop-shadow(3px 12px 8px #7a480059); }
+@media (max-width: 700px) {
+  .bb-copy { padding-bottom: 10px; }
+  .bb-food { position: relative; right: auto; width: 92%; height: auto; aspect-ratio: var(--shape); margin: 4px auto 0; }
+}

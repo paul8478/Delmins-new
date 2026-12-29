@@ -1,4 +1,4 @@
-.appbanner { --a: calc(100vw / 391); background: #fbfaf6; padding: calc(7 * var(--a)) 0; }
+.appbanner { --a: calc(100vw / 391); background: transparent; padding: calc(7 * var(--a)) 0; }
 .ab-box { position: relative; width: calc(342 * var(--a)); height: calc(41 * var(--a)); margin: 0 auto; border-radius: calc(3 * var(--a)); background-size: 100% 100%; color: #fff; overflow: hidden; }
 .ab-box > * { position: absolute; }
 .ab-phones { left: calc(25.400 * var(--a)); top: 0; width: calc(78 * var(--a)); height: 100%; object-fit: contain; object-position: center bottom; }

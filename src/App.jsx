@@ -104,11 +104,11 @@ export default function App() {
           <img src={logo} alt="" />
         </button>
         <nav>
-          <button className="abs nav products-link" style={at(84, 7.5, 24, 8)} onClick={() => go("products")}>Products</button>
+          <button className="abs nav products-link" style={at(84, 7.5, 24, 8)} aria-current={!isBlog && !isContact && !isAbout && !isComponent && !isPrivacy && !isTerms ? "page" : undefined} onClick={() => (isBlog || isContact || isAbout || isComponent || isPrivacy || isTerms ? route("home") : window.scrollTo({ top: 0, behavior: "smooth" }))}>Home</button>
           <button className="abs nav about-link" style={at(115, 7.5, 33, 8)} aria-current={isAbout ? "page" : undefined} onClick={() => go("about-us")}>Our Journey</button>
           <button className="abs nav blog" style={at(153.5, 7.5, 16, 8)} aria-current={isBlog ? "page" : undefined} onClick={() => go("blogs")}>Blogs</button>
           <button className="abs nav contact-link" style={at(178, 7.5, 24, 8)} aria-current={isContact ? "page" : undefined} onClick={() => go("contact")}>About Us</button>
-          <button className="abs nav component-link" style={at(209.5, 7.5, 33, 8)} aria-current={isComponent ? "page" : undefined} onClick={() => go("component")}>Component</button>
+          {/* <button className="abs nav component-link" style={at(209.5, 7.5, 33, 8)} aria-current={isComponent ? "page" : undefined} onClick={() => go("component")}>Component</button> */}
         </nav>
       </header>
 

@@ -17,7 +17,7 @@ p.abs, h4.abs { width: auto; height: auto; white-space: nowrap; }
 
 .header { height: calc(25 * var(--u)); z-index: 5; }
 .logo img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: left center; }
-.nav { font-family: P, sans-serif; font-weight: 500; font-size: max(12px, calc(4.1 * var(--u))); text-align: left; white-space: nowrap; }
+.nav { font-family: P, sans-serif; font-weight: 700; font-size: max(12px, calc(4.1 * var(--u))); text-align: left; white-space: nowrap; }
 
 .hero { height: calc(150 * var(--u)); }
 .hero .bg { border-radius: calc(4 * var(--u)); }
@@ -112,7 +112,7 @@ p.abs, h4.abs { width: auto; height: auto; white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
-.nav[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+/* active nav underline removed */
 /* phones: the menu gets its own row under the logo */
 @media (max-width: 700px) {
   .header { height: calc(37 * var(--u)); }

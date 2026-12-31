@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import t0 from "./assets/team0.webp";
 import t1 from "./assets/team1.webp";
 import t2 from "./assets/team2.webp";
@@ -27,7 +27,19 @@ const Flower = () => (
 export default function Team() {
   const [cur, setCur] = useState(0);
   const [note, setNote] = useState("");
-  const pick = (i) => { setCur(i); setNote(""); };
+  const touchX = useRef(null);
+  const pick = (i) => { setCur((i + TEAM.length) % TEAM.length); setNote(""); };
+  const onCardClick = (i) => {
+    if (window.innerWidth <= 700 && i === cur) pick(i + 1);
+    else pick(i);
+  };
+  const onTouchStart = (e) => { touchX.current = e.touches[0].clientX; };
+  const onTouchEnd = (e) => {
+    if (touchX.current === null) return;
+    const dx = e.changedTouches[0].clientX - touchX.current;
+    touchX.current = null;
+    if (Math.abs(dx) > 35) pick(cur + (dx < 0 ? 1 : -1));
+  };
 
   return (
     <section className="team" id="leaders" aria-labelledby="tm-title">
@@ -44,11 +56,11 @@ export default function Team() {
       </h2>
       <p className="tm-lead">Meet the visionary minds and culinary custodians who brought India’s beloved street ritual from local thelas to dining tables across the globe.</p>
 
-      <div className="tm-cards">
+      <div className="tm-cards" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         {TEAM.map((p, i) => (
           <div key={p.name} className={"tm-slot" + (i === cur ? " on" : "")}>
             {i === cur && <Flower />}
-            <button className={"tm-card " + p.look} aria-pressed={i === cur} onClick={() => pick(i)}>
+            <button className={"tm-card " + p.look} aria-pressed={i === cur} onClick={() => onCardClick(i)}>
               <img src={p.img} alt={"Portrait of " + p.name} />
               <span className="tm-text"><strong>{p.name}</strong><span>{p.text}</span></span>
             </button>

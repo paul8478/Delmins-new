@@ -121,7 +121,6 @@ export default function App() {
 
       {isPrivacy ? <Legal key="privacy" title="Privacy Policy" text={privacyText} /> : isTerms ? <Legal key="terms" title="Terms and Conditions" text={termsText} /> : isAbout ? <About onNavigate={go} /> : isContact ? <Contact /> : isBlog ? <Blogs id={hash.slice(6)} onNavigate={go} /> : isComponent ? <Components onNavigate={go} /> : <>
       <Hero>
-        <p className="abs eyebrow" style={at(23, 12.5)}>REAL SNACKS. REAL ENERGY.</p>
         <h1 className="abs h-hero" style={at(24, 21)}>Delmins<br />Pani Puri<span>Made in India</span></h1>
         <p className="abs lead" style={at(23, 98)}>Puchka, Golgappa, Pani Puri.<br />Different names, one love.<br />The crunch that unites India.</p>
         <Pill tone="gold" className="abs shop" style={at(23, 124)} onClick={() => go("products")}>Shop now</Pill>

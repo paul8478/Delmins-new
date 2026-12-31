@@ -46,7 +46,7 @@
 /* phones: one person at a time, switched with the dashes */
 @media (max-width: 700px) {
   .team { margin-top: 32px; }
-  .tm-cards { grid-template-columns: minmax(0, 270px); justify-content: center; }
+  .tm-cards { grid-template-columns: minmax(0, 270px); justify-content: center; touch-action: pan-y; }
   .tm-slot:not(.on) { display: none; }
   .tm-flower { left: -26px; top: -30px; width: 66px; }
   .tm-dashes button { height: 40px; }

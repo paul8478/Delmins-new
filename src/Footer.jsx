@@ -2,7 +2,7 @@ import Pill from "./Pill.jsx";
 import { useState } from "react";
 import { edge } from "./footer-edge.js";
 import logo from "./assets/delmins-logo-light.webp";
-import { BLINKIT, SOCIAL } from "./links.js";
+import { SOCIAL } from "./links.js";
 import "./footer.css";
 
 const ICONS = {
@@ -16,7 +16,6 @@ const ICONS = {
 /* change the footer links here. The second value is where a link goes: a section or page of this
    site, or a full web address (opens in a new tab). A link without one says it is not set up yet. */
 const COLUMNS = [
-  { title: "Discover", links: [["Pani Puri Kit", "kit"], ["How to Make It", "steps"], ["What's Inside the Kit", "blogs-whats-inside"], ["Why White Peas", "blogs-white-peas"], ["Buy on Blinkit", BLINKIT]] },
   { title: "Company", links: [["Our Journey", "about-us"], ["Our Leaders", "leaders"], ["Blogs", "blogs"], ["Export & Trade", "trade-desk"]] },
   { title: "Support", links: [["Contact Us", "trade-desk"], ["FAQs", "faq"], ["Bulk Orders", "trade-desk"], ["Terms & Conditions", "terms-and-conditions"], ["Privacy Policy", "privacy"]] },
 ];
@@ -70,7 +69,7 @@ export default function Footer({ onNavigate }) {
         </div>
       </div>
 
-      <div className="ft-bar">© 2026 Delmins Food Private Limited. All rights reserved.<span aria-hidden="true">● ● ● ● ●</span></div>
+      <div className="ft-bar">© 2026 Delmins Food Private Limited. All rights reserved.</div>
       <div className={"toast" + (note ? " on" : "")} role="status">{note}</div>
     </footer>
   );

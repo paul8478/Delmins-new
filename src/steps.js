@@ -1,9 +1,9 @@
 /* How to make it: heading (two lines), short name for the bar, text and picture of each step.
    To use a photo instead of a drawing, put a square one in ./assets and import it here. */
-import s1 from "./assets/step1.svg";
-import s2 from "./assets/step2.svg";
-import s3 from "./assets/step3.svg";
-import s4 from "./assets/step4.svg";
+import s1 from "./assets/step1.webp";
+import s2 from "./assets/step2.webp";
+import s3 from "./assets/step3.webp";
+import s4 from "./assets/step4.webp";
 
 export const steps = [
   { img: s1, alt: "Bowl of soft white peas", title: ["1. Prepare the", "White Peas"], label: ["Prepare the", "White Peas"],

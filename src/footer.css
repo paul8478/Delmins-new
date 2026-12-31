@@ -3,7 +3,7 @@
 
 .footer { font-family: P, sans-serif; --f: calc(100vw / 592); background: transparent; color: #3b1d1c; }
 .ft-edge { width: 100%; height: calc(34 * var(--f)); margin-bottom: -1px; }
-.ft-main { background: #facd54; display: grid; grid-template-columns: 154fr 64fr 44fr 55fr 99fr; padding: calc(13 * var(--f)) calc(87 * var(--f)) calc(24 * var(--f)) calc(89 * var(--f)); }
+.ft-main { background: #facd54; display: grid; grid-template-columns: 165fr 68fr 74fr 109fr; padding: calc(13 * var(--f)) calc(87 * var(--f)) calc(24 * var(--f)) calc(89 * var(--f)); }
 .footer h2 { font-family: AN, Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .01em; font-size: calc(16 * var(--f)); line-height: 1.1; white-space: nowrap; }
 .footer h3 { font-family: AN, Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .01em; font-size: max(15px, calc(7 * var(--f))); margin-bottom: calc(6 * var(--f)); white-space: nowrap; }
 .ft-brand p { width: calc(125 * var(--f)); font-size: max(10px, calc(4 * var(--f))); line-height: 1.8; margin-top: calc(5 * var(--f)); }
@@ -19,13 +19,17 @@
 @media (max-width: 900px) {
   .footer { --f: calc(100vw / 390); }
   .ft-edge { height: 34px; }
-  .ft-main { grid-template-columns: 1fr 1fr; gap: 28px 20px; padding: 16px 24px 30px; }
+  .ft-main { grid-template-columns: 1fr 1fr; gap: 28px 20px; padding: 16px 24px 30px; text-align: center; justify-items: center; }
   .ft-brand, .ft-find { grid-column: 1 / -1; }
+  .ft-brand { display: flex; flex-direction: column; align-items: center; }
   .footer h2 { font-size: 40px; }
+  .footer h2 img { margin: 0 auto; }
   .footer h3 { font-size: 21px; margin-bottom: 10px; }
-  .ft-brand p { width: auto; max-width: 420px; font-size: 14px; margin-top: 12px; }
-  .ft-buttons { gap: 12px; margin-top: 16px; }
-  .footer nav :is(button, a) { font-size: 14px; line-height: 30px; }
+  .ft-brand p { width: auto; max-width: 420px; font-size: 14px; margin: 12px auto 0; }
+  .ft-buttons { justify-content: center; gap: 12px; margin-top: 16px; }
+  .footer nav { align-items: center; }
+  .footer nav :is(button, a) { font-size: 14px; line-height: 30px; text-align: center; }
+  .ft-social { justify-content: center; }
   .ft-bar { height: 48px; font-size: 12px; gap: 14px; }
 }
 

@@ -29,13 +29,13 @@
 
 /* phones: the three panels of the label stack, brand panel first */
 @media (max-width: 700px) {
-  .zavri { display: flex; flex-direction: column; height: auto; border-bottom-width: 4px; border-radius: 0; margin: 0 0 20px; }
+  .zavri { display: flex; flex-direction: column; height: auto; border-bottom-width: 4px; border-radius: calc(5 * var(--u)); margin: calc(5 * var(--u)) calc(5 * var(--u)) 20px; }
   .zavri > div { position: relative; margin: 0 auto; }
-  .z-mid { --v: calc(100vw / 172); order: 1; width: 100%; height: calc(140 * var(--v)); }
+  .z-mid { --v: calc((100vw - 10 * var(--u)) / 172); order: 1; width: 100%; height: calc(140 * var(--v)); }
   .z-mid .z { translate: calc(-110 * var(--v)) calc(0 * var(--v)); }
-  .z-right { --v: calc(100vw / 100); order: 2; width: 100%; height: calc(131 * var(--v)); }
+  .z-right { --v: calc((100vw - 10 * var(--u)) / 100); order: 2; width: 100%; height: calc(131 * var(--v)); }
   .z-right .z { translate: calc(-273.5 * var(--v)) calc(-8 * var(--v)); }
-  .z-left { --v: calc(100vw / 130); order: 3; width: 100%; height: calc(139 * var(--v)); }
+  .z-left { --v: calc((100vw - 10 * var(--u)) / 130); order: 3; width: 100%; height: calc(139 * var(--v)); }
   .z-left .z-body { font-size: calc(3.9 * var(--v)); line-height: calc(5.4 * var(--v)); }
   .z-left .z-ingr { width: calc(109 * var(--v)); font-size: calc(3.9 * var(--v)); line-height: calc(5.8 * var(--v)); }
   .z-left .z { translate: 0 calc(-8 * var(--v)); }

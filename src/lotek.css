@@ -41,7 +41,7 @@
 
 /* phones: one column */
 @media (max-width: 700px) {
-  .lotek { --l: calc(100vw / 180); height: auto; margin: 0; border-radius: 0; display: flex; flex-direction: column; align-items: center; padding: calc(11 * var(--l)) calc(8 * var(--l)) calc(12 * var(--l)); }
+  .lotek { --l: calc(100vw / 180); height: auto; margin: calc(5 * var(--u)) calc(5 * var(--u)) 0; border-radius: calc(5 * var(--u)); display: flex; flex-direction: column; align-items: center; padding: calc(11 * var(--l)) calc(8 * var(--l)) calc(12 * var(--l)); }
   .lotek .l { position: relative; left: auto; top: auto; width: 100%; height: auto; }
   .lotek .l-stage { width: calc(106 * var(--l)); height: calc(106 * var(--l)); }
   .l-disc { left: 50%; top: 26%; width: 175%; }

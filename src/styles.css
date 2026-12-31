@@ -15,7 +15,8 @@ img { display: block; }
 .abs { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
 p.abs, h4.abs { width: auto; height: auto; white-space: nowrap; }
 
-.header { height: calc(25 * var(--u)); z-index: 5; }
+.header { height: calc(25 * var(--u)); z-index: 30; }
+.menu-btn { display: none; }
 .logo img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: left center; }
 .nav { font-family: P, sans-serif; font-weight: 700; font-size: max(12px, calc(4.1 * var(--u))); text-align: left; white-space: nowrap; }
 
@@ -113,14 +114,52 @@ p.abs, h4.abs { width: auto; height: auto; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 /* active nav underline removed */
-/* phones: the menu gets its own row under the logo */
+/* phones: single-row header with dropdown menu */
 @media (max-width: 700px) {
-  .header { height: calc(37 * var(--u)); }
-  .header .nav { display: block; --y: 23 !important; --h: 11 !important; font-size: calc(5.4 * var(--u)); }
-  .header .products-link { --x: 8 !important; --w: 26 !important; }
-  .header .about-link { --x: 41 !important; --w: 33 !important; }
-  .header .blog { --x: 81 !important; --w: 16 !important; }
-  .header .contact-link { --x: 105 !important; --w: 25 !important; }
-  .header .component-link { --x: 138 !important; --w: 33 !important; }
+  .header { height: calc(23 * var(--u)); z-index: 30; }
+  .header .logo { --x: 8 !important; --y: 6 !important; }
+  .menu-btn {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    right: calc(8 * var(--u));
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    color: var(--ink);
+    background: #ffffff99;
+    border: 1px solid #e8dfd2;
+  }
+  .menu-btn svg { width: 22px; height: 22px; }
+  .header nav {
+    display: none;
+    position: absolute;
+    left: calc(5 * var(--u));
+    right: calc(5 * var(--u));
+    top: calc(100% + 2px);
+    background: #faf5ed;
+    border: 1px solid #e8dfd2;
+    border-radius: 16px;
+    padding: 8px 16px;
+    box-shadow: 0 14px 32px #3b1d1c24;
+    z-index: 40;
+    flex-direction: column;
+  }
+  .header nav.open { display: flex; }
+  .header .nav {
+    position: static !important;
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    padding: 13px 4px;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: left;
+    border-bottom: 1px solid #e8dfd2;
+  }
+  .header .nav:last-of-type { border-bottom: 0; }
+  .header .nav[aria-current="page"] { color: #db432f; }
 }
 

@@ -63,6 +63,7 @@ const at = (x, y, w, h) => ({ "--x": x, "--y": y, "--w": w, "--h": h });
 
 export default function App() {
   const [toast, setToast] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
   /* "#blogs", "#contact", "#about-us", "#component", "#privacy" and "#terms-and-conditions" are pages, "#blogs-craft" is one article, anything else is the home page */
   const [hash, setHash] = useState(() => window.location.hash.slice(1));
   const isBlog = hash === "blogs" || hash.startsWith("blogs-");
@@ -73,6 +74,7 @@ export default function App() {
   }, []);
   const route = (next) => {
     setHash(next);
+    setMenuOpen(false);
     try { window.location.hash = next; } catch { /* the page still switches */ }
     window.scrollTo({ top: 0 });
   };
@@ -100,14 +102,19 @@ export default function App() {
   return (
     <div className="page">
       <header className="sec header">
-        <button className="abs logo" aria-label="Delmins, home" style={at(18, 6, 48, 11)} onClick={() => (isBlog || isContact || isAbout || isComponent || isPrivacy || isTerms ? route("home") : window.scrollTo({ top: 0, behavior: "smooth" }))}>
+        <button className="abs logo" aria-label="Delmins, home" style={at(18, 6, 48, 11)} onClick={() => { setMenuOpen(false); if (isBlog || isContact || isAbout || isComponent || isPrivacy || isTerms) route("home"); else window.scrollTo({ top: 0, behavior: "smooth" }); }}>
           <img src={logo} alt="" />
         </button>
-        <nav>
-          <button className="abs nav products-link" style={at(84, 7.5, 24, 8)} aria-current={!isBlog && !isContact && !isAbout && !isComponent && !isPrivacy && !isTerms ? "page" : undefined} onClick={() => (isBlog || isContact || isAbout || isComponent || isPrivacy || isTerms ? route("home") : window.scrollTo({ top: 0, behavior: "smooth" }))}>Home</button>
-          <button className="abs nav about-link" style={at(115, 7.5, 33, 8)} aria-current={isAbout ? "page" : undefined} onClick={() => go("about-us")}>Our Journey</button>
-          <button className="abs nav blog" style={at(153.5, 7.5, 16, 8)} aria-current={isBlog ? "page" : undefined} onClick={() => go("blogs")}>Blogs</button>
-          <button className="abs nav contact-link" style={at(178, 7.5, 24, 8)} aria-current={isContact ? "page" : undefined} onClick={() => go("contact")}>About Us</button>
+        <button className="menu-btn" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen((o) => !o)}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+            {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+          </svg>
+        </button>
+        <nav id="main-nav" className={menuOpen ? "open" : ""}>
+          <button className="abs nav products-link" style={at(84, 7.5, 24, 8)} aria-current={!isBlog && !isContact && !isAbout && !isComponent && !isPrivacy && !isTerms ? "page" : undefined} onClick={() => { setMenuOpen(false); if (isBlog || isContact || isAbout || isComponent || isPrivacy || isTerms) route("home"); else window.scrollTo({ top: 0, behavior: "smooth" }); }}>Home</button>
+          <button className="abs nav about-link" style={at(115, 7.5, 33, 8)} aria-current={isAbout ? "page" : undefined} onClick={() => { setMenuOpen(false); go("about-us"); }}>Our Journey</button>
+          <button className="abs nav blog" style={at(153.5, 7.5, 16, 8)} aria-current={isBlog ? "page" : undefined} onClick={() => { setMenuOpen(false); go("blogs"); }}>Blogs</button>
+          <button className="abs nav contact-link" style={at(178, 7.5, 24, 8)} aria-current={isContact ? "page" : undefined} onClick={() => { setMenuOpen(false); go("contact"); }}>About Us</button>
           {/* <button className="abs nav component-link" style={at(209.5, 7.5, 33, 8)} aria-current={isComponent ? "page" : undefined} onClick={() => go("component")}>Component</button> */}
         </nav>
       </header>

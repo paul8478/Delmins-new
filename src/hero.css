@@ -20,11 +20,49 @@
 .h-hero span { display: block; margin-top: .12em; font-size: .56em; line-height: 1.1; }
 
 @media (max-width: 700px) {
-  .sec.hero { background: #04318a; }
-  .hero-tilt { display: contents; zoom: 1; }
-  .sec.hero .bg { position: relative; left: auto; top: auto; order: 9; width: calc(100% + 18 * var(--u)); height: calc(158 * var(--u)); border-radius: 0; box-shadow: none; }
-  .sec.hero .h-hero { font-size: calc(37 * var(--u)); margin-top: calc(3 * var(--u)); }
-  .h3-clip, .h3-clip.open { inset: auto; left: 0; top: 0; width: 300%; height: 300%; zoom: 3; transform-origin: 0 0; transform: scale(.33333); clip-path: inset(0); }
-  .h3-stage { left: auto; right: calc(-3 * var(--u)); width: auto; height: 100%; }
-  .h3-stage.deep { transform: scale(1) rotateY(calc(var(--px) * 14deg)) rotateX(calc(var(--py) * -9deg)); }
+  .sec.hero {
+    --u: calc(100vw / 342);
+    position: relative;
+    display: block;
+    height: calc(150 * var(--u));
+    margin: 0 calc(9.5 * var(--u));
+    padding: 0;
+    border-radius: calc(4 * var(--u));
+    background: #04318a;
+    overflow: hidden;
+  }
+  .hero-tilt {
+    position: absolute;
+    left: calc(-9.5 * var(--u));
+    top: 0;
+    width: calc(342 * var(--u));
+    height: 100%;
+    zoom: 1;
+    transform: none;
+  }
+  .sec.hero .bg {
+    position: absolute;
+    left: calc(9.5 * var(--u));
+    top: 0;
+    width: calc(323 * var(--u));
+    height: 100%;
+    margin: 0;
+    border-radius: calc(4 * var(--u));
+    box-shadow: none;
+  }
+  .h3-clip, .h3-clip.open {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    zoom: 1;
+    transform: none;
+    clip-path: inset(0 round calc(4 * var(--u)));
+  }
+  .h3-stage { left: 0; right: auto; top: 0; width: 100%; height: auto; }
+  .h3-stage.deep { transform: translateY(-2%) scale(1.03); }
+  .sec.hero .abs { position: absolute; margin: 0; }
+  .sec.hero .eyebrow { font-size: calc(3.2 * var(--u)); margin: 0; }
+  .sec.hero .h-hero { font-size: calc(26.5 * var(--u)); margin: 0; }
+  .sec.hero p.lead { white-space: nowrap; font-size: calc(3.7 * var(--u)); line-height: calc(6.5 * var(--u)); margin: 0; }
+  .sec.hero .pill { font-size: calc(3.4 * var(--u)); padding: .55em 1.2em; margin: 0; }
 }
